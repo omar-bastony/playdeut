@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://kj8pnc2ea86y"]
 
-[ext_resource type="Script" uid="uid://dkt84a52qjssp" path="res://main.gd" id="1_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://gv36cf0yc5le" path="res://cauldron.tscn" id="2_0xm2m"]
-[ext_resource type="FontFile" uid="uid://c8jp6bxgxog1d" path="res://font/BerkshireSwash-Regular.ttf" id="3_dg77c"]
-[ext_resource type="StyleBox" uid="uid://g58j5qrc4g2b" path="res://new_style_box_flat2.tres" id="3_efxa6"]
-[ext_resource type="StyleBox" uid="uid://d2x2wfuu3boqe" path="res://highScore.tres" id="3_w48qg"]
-[ext_resource type="Theme" uid="uid://cqtmvq53sh1j7" path="res://gameover.tres" id="3_ycdy4"]
-[ext_resource type="Texture2D" uid="uid://dahu4dt5hv6wm" path="res://wmremove-transformed (2) (1).png" id="4_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://dcay5ytrikyhy" path="res://Gemini_Generated_Image_azjzjpazjzjpazjz-removebg-preview (1).png" id="4_7mycd"]
-[ext_resource type="Texture2D" uid="uid://l80ylkgwviou" path="res://png/heart.png" id="4_efxa6"]
-[ext_resource type="Texture2D" uid="uid://cremxvevp482c" path="res://Gemini_Generated_Image_azjzjpazjzjpazjz-removebg-preview (2).png" id="5_272bh"]
-[ext_resource type="Texture2D" uid="uid://2vg2ipemf4kj" path="res://Gemini_Generated_Image_azjzjpazjzjpazjz-removebg-preview (3).png" id="6_5vw27"]
-[ext_resource type="AudioStream" uid="uid://cey1webxdvwj8" path="res://sound/right.mp3" id="7_272bh"]
-[ext_resource type="AudioStream" uid="uid://hmsqktm6ecjm" path="res://sound/wrong.wav" id="8_kek77"]
-[ext_resource type="AudioStream" uid="uid://dc4s01gsbevuv" path="res://sound/music.mp3" id="9_4c57u"]
+[ext_resource type="Script" uid="uid://dkt84a52qjssp" path="res://level_1.gd" id="1_ggavl"]
+[ext_resource type="Texture2D" uid="uid://dahu4dt5hv6wm" path="res://wmremove-transformed (2) (1).png" id="2_ubhxj"]
+[ext_resource type="StyleBox" uid="uid://d2x2wfuu3boqe" path="res://highScore.tres" id="3_65or1"]
+[ext_resource type="FontFile" uid="uid://c8jp6bxgxog1d" path="res://font/BerkshireSwash-Regular.ttf" id="4_lhbbi"]
+[ext_resource type="Theme" uid="uid://cqtmvq53sh1j7" path="res://gameover.tres" id="5_gjkv5"]
+[ext_resource type="StyleBox" uid="uid://g58j5qrc4g2b" path="res://new_style_box_flat2.tres" id="6_00ld1"]
+[ext_resource type="Texture2D" uid="uid://l80ylkgwviou" path="res://png/heart.png" id="7_3qmij"]
+[ext_resource type="PackedScene" uid="uid://gv36cf0yc5le" path="res://cauldron.tscn" id="8_kb5eu"]
+[ext_resource type="Texture2D" uid="uid://id2bkoktvsvj" path="res://png/der.png" id="9_lfy8a"]
+[ext_resource type="Texture2D" uid="uid://8ee3g3sne6c6" path="res://png/die.png" id="10_ethxx"]
+[ext_resource type="Texture2D" uid="uid://3diqlum08n0v" path="res://png/das.png" id="11_3o2xh"]
+[ext_resource type="AudioStream" uid="uid://cey1webxdvwj8" path="res://sound/right.mp3" id="12_duihb"]
+[ext_resource type="AudioStream" uid="uid://hmsqktm6ecjm" path="res://sound/wrong.wav" id="13_b6mmh"]
+[ext_resource type="AudioStream" uid="uid://b57xdnyukc6u1" path="res://sound/bg1.ogg" id="14_ttn6t"]
 
 [sub_resource type="Gradient" id="Gradient_efxa6"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -26,13 +26,13 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="main" type="Node2D" unique_id=441608525]
-script = ExtResource("1_1bvp3")
+[node name="level1" type="Node2D" unique_id=441608525]
+script = ExtResource("1_ggavl")
 
 [node name="background" type="TextureRect" parent="." unique_id=1634839413]
 offset_right = 724.0
 offset_bottom = 1275.0
-texture = ExtResource("4_1bvp3")
+texture = ExtResource("2_ubhxj")
 expand_mode = 1
 metadata/_edit_lock_ = true
 
@@ -52,9 +52,9 @@ offset_left = -125.2
 offset_top = -20.880005
 offset_right = 78.8
 offset_bottom = 32.119995
-theme_override_styles/normal = ExtResource("3_w48qg")
-theme_override_styles/pressed = ExtResource("3_w48qg")
-theme_override_styles/hover = ExtResource("3_w48qg")
+theme_override_styles/normal = ExtResource("3_65or1")
+theme_override_styles/pressed = ExtResource("3_65or1")
+theme_override_styles/hover = ExtResource("3_65or1")
 metadata/_edit_use_anchors_ = true
 
 [node name="HighScoreLabel" type="Label" parent="UI" unique_id=87631809]
@@ -67,7 +67,8 @@ offset_left = -78.64001
 offset_top = -19.560013
 offset_right = 111.35999
 offset_bottom = 16.439987
-theme_override_fonts/font = ExtResource("3_dg77c")
+theme_override_colors/font_color = Color(0, 0.18333316, 1, 1)
+theme_override_fonts/font = ExtResource("4_lhbbi")
 theme_override_font_sizes/font_size = 25
 text = "High Score: 0"
 horizontal_alignment = 1
@@ -102,7 +103,7 @@ offset_bottom = -10.599998
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_fonts/font = ExtResource("3_dg77c")
+theme_override_fonts/font = ExtResource("4_lhbbi")
 theme_override_font_sizes/font_size = 50
 text = "Score: 0"
 horizontal_alignment = 1
@@ -119,11 +120,11 @@ layout_mode = 0
 offset_top = 328.0
 offset_right = 724.0
 offset_bottom = 609.0
-theme = ExtResource("3_ycdy4")
+theme = ExtResource("5_gjkv5")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(17.772009, 17.772009, 17.772009, 1)
 theme_override_constants/outline_size = 31
-theme_override_fonts/font = ExtResource("3_dg77c")
+theme_override_fonts/font = ExtResource("4_lhbbi")
 theme_override_font_sizes/font_size = 97
 text = "GAME OVER!"
 horizontal_alignment = 1
@@ -139,11 +140,11 @@ offset_bottom = 964.0
 theme_override_colors/font_color = Color(1.0324832, 1.0324832, 1.0324832, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
-theme_override_fonts/font = ExtResource("3_dg77c")
+theme_override_fonts/font = ExtResource("4_lhbbi")
 theme_override_font_sizes/font_size = 80
-theme_override_styles/normal = ExtResource("3_efxa6")
-theme_override_styles/pressed = ExtResource("3_efxa6")
-theme_override_styles/hover = ExtResource("3_efxa6")
+theme_override_styles/normal = ExtResource("6_00ld1")
+theme_override_styles/pressed = ExtResource("6_00ld1")
+theme_override_styles/hover = ExtResource("6_00ld1")
 text = "Try Again"
 
 [node name="HeartsBox" type="HBoxContainer" parent="UI" unique_id=1728951125]
@@ -159,48 +160,60 @@ alignment = 2
 [node name="Heart1" type="TextureRect" parent="UI/HeartsBox" unique_id=1873703425]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-texture = ExtResource("4_efxa6")
+texture = ExtResource("7_3qmij")
 expand_mode = 1
 
 [node name="Heart2" type="TextureRect" parent="UI/HeartsBox" unique_id=820223016]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-texture = ExtResource("4_efxa6")
+texture = ExtResource("7_3qmij")
 expand_mode = 1
 
 [node name="Heart3" type="TextureRect" parent="UI/HeartsBox" unique_id=1403077680]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-texture = ExtResource("4_efxa6")
+texture = ExtResource("7_3qmij")
 expand_mode = 1
 
-[node name="DerCauldron" parent="." unique_id=415889568 instance=ExtResource("2_0xm2m")]
+[node name="DerCauldron" parent="." unique_id=415889568 instance=ExtResource("8_kb5eu")]
 position = Vector2(131, 1200)
 
 [node name="Sprite2D" parent="DerCauldron" index="1" unique_id=382419505]
-texture = ExtResource("4_7mycd")
+texture = ExtResource("9_lfy8a")
 
-[node name="DieCauldron" parent="." unique_id=1826150349 instance=ExtResource("2_0xm2m")]
+[node name="CPUParticles2D" parent="DerCauldron" index="2" unique_id=1239237961]
+scale_amount_min = 0.8
+scale_amount_max = 0.8
+
+[node name="DieCauldron" parent="." unique_id=1826150349 instance=ExtResource("8_kb5eu")]
 position = Vector2(359, 1200)
 
 [node name="Sprite2D" parent="DieCauldron" index="1" unique_id=382419505]
-texture = ExtResource("5_272bh")
+texture = ExtResource("10_ethxx")
 
-[node name="DasCauldron" parent="." unique_id=239446551 instance=ExtResource("2_0xm2m")]
+[node name="CPUParticles2D" parent="DieCauldron" index="2" unique_id=1239237961]
+scale_amount_min = 0.8
+scale_amount_max = 0.8
+
+[node name="DasCauldron" parent="." unique_id=239446551 instance=ExtResource("8_kb5eu")]
 position = Vector2(594, 1200)
 
 [node name="Sprite2D" parent="DasCauldron" index="1" unique_id=382419505]
-texture = ExtResource("6_5vw27")
+texture = ExtResource("11_3o2xh")
+
+[node name="CPUParticles2D" parent="DasCauldron" index="2" unique_id=1239237961]
+scale_amount_min = 0.8
+scale_amount_max = 0.8
 
 [node name="right" type="AudioStreamPlayer" parent="." unique_id=241822414]
-stream = ExtResource("7_272bh")
+stream = ExtResource("12_duihb")
 
 [node name="wrong" type="AudioStreamPlayer" parent="." unique_id=1255174808]
-stream = ExtResource("8_kek77")
+stream = ExtResource("13_b6mmh")
 
 [node name="bgmusic" type="AudioStreamPlayer" parent="." unique_id=207579118]
-stream = ExtResource("9_4c57u")
-volume_db = -17.0
+stream = ExtResource("14_ttn6t")
+volume_db = -5.746
 autoplay = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

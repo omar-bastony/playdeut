@@ -4,16 +4,34 @@
 [ext_resource type="Script" uid="uid://dc4mbfjr8pyb" path="res://apple.gd" id="1_n78qv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n78qv"]
-size = Vector2(130, 130)
+size = Vector2(130, 181)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n78qv"]
+bg_color = Color(0.6, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="apple" type="Area2D" unique_id=1233972505 groups=["ingredients"]]
 script = ExtResource("1_n78qv")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=596867660]
+position = Vector2(-65, -111)
+points = PackedVector2Array(64, 26, 54, 36, 52, 46, 55.20816, 55.25443, 64, 66, 70, 73, 76, 85, 73, 98, 64, 111)
+width = 5.0
+default_color = Color(0.52, 0.52, 0.52, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=568345780]
 texture = ExtResource("1_3ed3y")
 offset = Vector2(1, -1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1480589717]
+position = Vector2(0, -25.5)
 shape = SubResource("RectangleShape2D_n78qv")
 
 [node name="Label" type="Label" parent="." unique_id=447239392]
@@ -22,14 +40,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -120.0
-offset_right = 50.0
-offset_bottom = -65.0
+offset_left = -68.00001
+offset_top = -105.0
+offset_right = 61.999992
+offset_bottom = -59.0
 grow_horizontal = 2
 grow_vertical = 2
+rotation = -0.18007395
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 31
+theme_override_styles/normal = SubResource("StyleBoxFlat_n78qv")
 text = "Apfel"
 horizontal_alignment = 1
 vertical_alignment = 1

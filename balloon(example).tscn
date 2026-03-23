@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://dcmay64jcngoj"]
+
+[ext_resource type="Script" uid="uid://ceh0af45sxxix" path="res://balloon.gd" id="1_8f35c"]
+[ext_resource type="AudioStream" uid="uid://cmhhegq448cpd" path="res://sound/balloon_pop.mp3" id="2_cn6xb"]
+[ext_resource type="Texture2D" uid="uid://dcbbj72kms7ms" path="res://png/balloon2.png" id="3_amocv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uohnu"]
+radius = 125.207825
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4emby"]
+radius = 23.0
+height = 204.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jj3vs"]
+radius = 29.942635
+height = 187.27167
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r345k"]
+radius = 125.06398
+
+[sub_resource type="Gradient" id="Gradient_efxa6"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r345k"]
+gradient = SubResource("Gradient_efxa6")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Curve" id="Curve_4emby"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4emby"]
+bg_color = Color(0.6, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="balloon" type="RigidBody2D" unique_id=572817271]
+gravity_scale = -0.3
+script = ExtResource("1_8f35c")
+wind_strength = 100.0
+wind_speed = 3.0
+
+[node name="BalloonPop" type="AudioStreamPlayer" parent="." unique_id=1200540540]
+stream = ExtResource("2_cn6xb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=626134312]
+texture = ExtResource("3_amocv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=135763917]
+shape = SubResource("CircleShape2D_uohnu")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=785876138]
+position = Vector2(0, 127)
+node_a = NodePath("..")
+node_b = NodePath("../RigidBody2D")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=887731549]
+gravity_scale = -0.2
+
+[node name="Line2D" type="Line2D" parent="RigidBody2D" unique_id=1609467598]
+points = PackedVector2Array(0, 125, -9, 155, -11, 175, -8, 191, -1.7224731, 206.55507, 15, 240, 22, 261, 24, 280, 22, 299, 15, 319)
+width = 5.0
+default_color = Color(0.50980395, 0.50980395, 0.50980395, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1115643174]
+position = Vector2(7.9999986, 222)
+rotation = -0.07153353
+shape = SubResource("CapsuleShape2D_4emby")
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="." unique_id=17844874]
+position = Vector2(15, 319)
+node_a = NodePath("../RigidBody2D")
+node_b = NodePath("../RigidBody2D2")
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="." unique_id=473123966]
+gravity_scale = -0.2
+
+[node name="Line2D" type="Line2D" parent="RigidBody2D2" unique_id=518503388]
+position = Vector2(-13, -4)
+points = PackedVector2Array(30, 319, 19, 333, 8, 348, -2, 363, -12, 378, -18, 390, -23, 401, -27.111954, 418.58527, -29, 433, -28, 446, -24.539322, 458.68918, -17, 477, -10.756424, 489.65085, 0, 508)
+width = 5.0
+default_color = Color(0.50980395, 0.50980395, 0.50980395, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D2" unique_id=1602564511]
+position = Vector2(-9, 411)
+rotation = 0.23768492
+shape = SubResource("CapsuleShape2D_jj3vs")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=882101749]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=367922961]
+shape = SubResource("CircleShape2D_r345k")
+
+[node name="PopParticles" type="CPUParticles2D" parent="." unique_id=1629347978]
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_r345k")
+lifetime = 0.26
+one_shot = true
+explosiveness = 0.46
+randomness = 0.45
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 710.32
+initial_velocity_max = 710.32
+color = Color(0.9607843, 0.14901961, 0.2509804, 1)
+hue_variation_curve = SubResource("Curve_4emby")
+
+[node name="Label" type="Label" parent="." unique_id=1339130385]
+offset_left = -90.0
+offset_top = 475.0
+offset_right = 93.0
+offset_bottom = 531.0
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("StyleBoxFlat_4emby")
+text = "Hallo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

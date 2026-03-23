@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dh75rghaqbk6l"]
+
+[ext_resource type="Script" uid="uid://clcwjeknyjkkl" path="res://level_2.gd" id="1_0s5r2"]
+[ext_resource type="Texture2D" uid="uid://dahu4dt5hv6wm" path="res://wmremove-transformed (2) (1).png" id="2_xdadj"]
+[ext_resource type="AudioStream" uid="uid://b57xdnyukc6u1" path="res://sound/bg1.ogg" id="3_1y8me"]
+[ext_resource type="Texture2D" uid="uid://1tm5pg1nh107" path="res://png/woodsign.png" id="4_n7ypv"]
+[ext_resource type="Script" uid="uid://bo0w4ll5r3bjg" path="res://woodsign.gd" id="5_0s5r2"]
+
+[sub_resource type="Gradient" id="Gradient_n7ypv"]
+offsets = PackedFloat32Array(0.6370192, 0.6418269)
+colors = PackedColorArray(1, 1, 1, 1, 18.892157, 18.892157, 18.892157, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0s5r2"]
+gradient = SubResource("Gradient_n7ypv")
+width = 350
+height = 350
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jg0dc"]
+size = Vector2(64, 2854.5)
+
+[sub_resource type="GDScript" id="GDScript_n7ypv"]
+script/source = "extends Node2D
+
+var balloon_scene = preload(\"res://balloon.tscn\") 
+
+# 1. Create a list of vibrant colors for your potions
+var bubble_colors = {
+	\"rot\": Color.RED,
+	\"blau\": Color.BLUE,
+	\"gelb\": Color.YELLOW,
+	\"grün\": Color.GREEN,
+	\"orange\": Color.ORANGE,
+	\"lila\": Color.PURPLE
+}
+
+func _on_timer_timeout():
+	spawn_balloon()
+
+func spawn_balloon():
+	var new_balloon = balloon_scene.instantiate()
+	
+	# Pick a random word
+	var random_index = randi() % bubble_colors.size()
+	var allwords = bubble_colors.keys()
+	var chosen_word = allwords[random_index]
+	
+	# 2. Pick a random color from our new list
+	# (.pick_random() is a fantastic Godot 4 shortcut so we don't have to do the math!)
+	var chosen_color = allwords[chosen_word]
+	
+	# 3. Send BOTH the word and the color to the balloon!
+	new_balloon.set_data(chosen_word, chosen_color)
+	
+	# Calculate the bottom of the screen for spawning
+	var screen_size = get_viewport_rect().size
+	var random_x = randf_range(50.0, screen_size.x - 50.0)
+	var spawn_y = screen_size.y + 150.0
+	
+	new_balloon.global_position = Vector2(random_x, spawn_y)
+	
+	add_child(new_balloon)
+"
+
+[node name="level2" type="Node2D" unique_id=1767147076]
+script = ExtResource("1_0s5r2")
+
+[node name="background" type="TextureRect" parent="." unique_id=2070111158]
+offset_right = 724.0
+offset_bottom = 1275.0
+texture = ExtResource("2_xdadj")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=99914043]
+
+[node name="woodsign" type="Sprite2D" parent="UI" unique_id=1018340189]
+position = Vector2(361, 7)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_n7ypv")
+offset = Vector2(0, 264)
+script = ExtResource("5_0s5r2")
+swing_speed = 2.0
+swing_angle = 5.0
+
+[node name="circle" type="Sprite2D" parent="UI/woodsign" unique_id=2054539901]
+position = Vector2(-2.5, 345.00006)
+texture = SubResource("GradientTexture2D_0s5r2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=618974779]
+position = Vector2(55, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1577748889]
+position = Vector2(-86, 1406.5)
+shape = SubResource("RectangleShape2D_jg0dc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=559974805]
+position = Vector2(698, 1403)
+shape = SubResource("RectangleShape2D_jg0dc")
+
+[node name="bgmusic" type="AudioStreamPlayer" parent="." unique_id=519586003]
+stream = ExtResource("3_1y8me")
+volume_db = -5.746
+autoplay = true
+
+[node name="ballonSpawner" type="Node2D" parent="." unique_id=755166008]
+script = SubResource("GDScript_n7ypv")
+
+[node name="Timer" type="Timer" parent="ballonSpawner" unique_id=1836266103]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="ballonSpawner/Timer" to="." method="_on_timer_timeout"]

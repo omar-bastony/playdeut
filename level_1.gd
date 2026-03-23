@@ -47,20 +47,20 @@ func check_answer(item: Area2D, cauldron_type: String, cauldron_node: Area2D) ->
 	# Lock it so the other cauldron can't score it!
 	item.has_been_scored = true 
 	
-	var german_word = item.get_node("Label").text 
+	#var german_word = item.get_node("Label").text 
 	
 	if item.correct_article == cauldron_type:
-		add_score(10) 
-		$right.play() # Using your custom node name!
+		add_score(10)
+		$right.play() 
 		# ONLY FIRE PARTICLES ON A CORRECT ANSWER!
 		cauldron_node.get_node("CPUParticles2D").emitting = true 
 	else:
-		$wrong.play() # Using your custom node name!
+		$wrong.play()
 		lose_life() 
 		# TRIGGER THE NEW WRONG EFFECT!
 		wrong_answer_effect(cauldron_node)
 		
-	item.queue_free()
+	item.call_deferred("queue_free")
 
 # NEW: The "Wrong Answer" Cauldron Wiggle!
 func wrong_answer_effect(cauldron: Area2D) -> void:
@@ -103,11 +103,11 @@ func lose_life() -> void:
 func trigger_game_over() -> void:
 	$Timer.stop() 
 	$UI/GameOverPanel.visible = true 
-	get_tree().call_group("ingredients", "queue_free")
+	get_tree().call_group("ingredients", "call_deferred", "queue_free")
 	
 func _on_restart_button_pressed() -> void:
-	get_tree().reload_current_scene()
-
+	get_tree().call_deferred("reload_current_scene")
+	
 func _on_timer_timeout() -> void:
 	var new_apple = apple_scene.instantiate()
 	
